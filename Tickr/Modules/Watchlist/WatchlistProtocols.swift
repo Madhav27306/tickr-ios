@@ -18,6 +18,7 @@ protocol WatchlistPresenterProtocol: AnyObject {
     var isEmpty: Driver<Bool> { get }
 
     func viewDidLoad()
+    func viewWillAppear()
     func didPullToRefresh()
     func didSwipeToDelete(symbol: String)
     func didTapAddSymbols()

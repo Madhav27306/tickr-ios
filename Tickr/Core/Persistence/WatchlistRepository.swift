@@ -5,6 +5,7 @@ protocol WatchlistRepository {
     func fetchWatchedSymbols() throws -> [StockSymbol]
     func addSymbol(_ symbol: StockSymbol) throws
     func deleteSymbol(_ symbol: String) throws
+    func isWatched(_ symbol: String) throws -> Bool
     func seedDefaultSymbolsIfNeeded() throws
 }
 
@@ -70,6 +71,13 @@ final class CoreDataWatchlistRepository: WatchlistRepository {
         if context.hasChanges {
             try context.save()
         }
+    }
+
+    func isWatched(_ symbol: String) throws -> Bool {
+        let request = WatchedSymbol.fetchRequest()
+        request.predicate = NSPredicate(format: "symbol == %@", symbol)
+        request.fetchLimit = 1
+        return try persistence.viewContext.fetch(request).first != nil
     }
 
     func seedDefaultSymbolsIfNeeded() throws {
