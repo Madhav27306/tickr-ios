@@ -6,22 +6,27 @@ final class DetailInteractor: DetailInteractorProtocol {
 
     private let symbol: DirectorySymbol
     private let marketDataService: MarketDataService
-    private let repository: WatchlistRepository
+    private let watchlistRepository: WatchlistRepository
+    private let portfolioRepository: PortfolioRepository
     private var quoteDisposeBag = DisposeBag()
+    private var latestPrice: Double?
 
     init(
         symbol: DirectorySymbol,
         marketDataService: MarketDataService = MockMarketDataService.shared,
-        repository: WatchlistRepository = CoreDataWatchlistRepository()
+        watchlistRepository: WatchlistRepository = CoreDataWatchlistRepository(),
+        portfolioRepository: PortfolioRepository = CoreDataPortfolioRepository()
     ) {
         self.symbol = symbol
         self.marketDataService = marketDataService
-        self.repository = repository
+        self.watchlistRepository = watchlistRepository
+        self.portfolioRepository = portfolioRepository
     }
 
     func start() {
         do {
-            let watched = try repository.isWatched(symbol.symbol)
+            try portfolioRepository.ensureAccount()
+            let watched = try watchlistRepository.isWatched(symbol.symbol)
             let history = marketDataService.priceHistory(for: symbol.symbol)
             let stats = marketDataService.stats(for: symbol.symbol)
             presenter?.didLoad(
@@ -38,16 +43,27 @@ final class DetailInteractor: DetailInteractorProtocol {
 
     func toggleWatchlist() {
         do {
-            if try repository.isWatched(symbol.symbol) {
-                try repository.deleteSymbol(symbol.symbol)
+            if try watchlistRepository.isWatched(symbol.symbol) {
+                try watchlistRepository.deleteSymbol(symbol.symbol)
                 presenter?.didUpdateWatchlistState(isWatched: false)
             } else {
-                try repository.addSymbol(symbol.asStockSymbol)
+                try watchlistRepository.addSymbol(symbol.asStockSymbol)
                 presenter?.didUpdateWatchlistState(isWatched: true)
             }
         } catch {
             presenter?.didFail(error)
         }
+    }
+
+    func currentPrice() -> Double? {
+        latestPrice
+    }
+
+    func tradeContext() throws -> (cash: Double, ownedShares: Double) {
+        try portfolioRepository.ensureAccount()
+        let cash = try portfolioRepository.cashBalance()
+        let owned = try portfolioRepository.position(for: symbol.symbol)?.shares ?? 0
+        return (cash, owned)
     }
 
     func stop() {
@@ -60,6 +76,7 @@ final class DetailInteractor: DetailInteractorProtocol {
             .observe(on: MainScheduler.instance)
             .subscribe(
                 onNext: { [weak self] quote in
+                    self?.latestPrice = quote.price
                     self?.presenter?.didReceiveQuote(quote)
                 },
                 onError: { [weak self] error in

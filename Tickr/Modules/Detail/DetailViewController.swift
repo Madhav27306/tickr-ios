@@ -64,6 +64,34 @@ final class DetailViewController: UIViewController, DetailViewProtocol {
         return stack
     }()
 
+    private lazy var tradeButtons: UIStackView = {
+        let stack = UIStackView(arrangedSubviews: [buyButton, sellButton])
+        stack.axis = .horizontal
+        stack.spacing = 12
+        stack.distribution = .fillEqually
+        return stack
+    }()
+
+    private lazy var buyButton: UIButton = {
+        var config = UIButton.Configuration.filled()
+        config.title = "Buy"
+        config.baseBackgroundColor = .systemGreen
+        config.cornerStyle = .medium
+        let button = UIButton(configuration: config)
+        button.addTarget(self, action: #selector(handleBuy), for: .touchUpInside)
+        return button
+    }()
+
+    private lazy var sellButton: UIButton = {
+        var config = UIButton.Configuration.filled()
+        config.title = "Sell"
+        config.baseBackgroundColor = .systemOrange
+        config.cornerStyle = .medium
+        let button = UIButton(configuration: config)
+        button.addTarget(self, action: #selector(handleSell), for: .touchUpInside)
+        return button
+    }()
+
     private lazy var watchlistButton: UIButton = {
         var config = UIButton.Configuration.filled()
         config.title = "Add to Watchlist"
@@ -142,6 +170,7 @@ final class DetailViewController: UIViewController, DetailViewProtocol {
         contentStack.addArrangedSubview(header)
         contentStack.addArrangedSubview(chartView)
         contentStack.addArrangedSubview(statsGrid)
+        contentStack.addArrangedSubview(tradeButtons)
         contentStack.addArrangedSubview(watchlistButton)
 
         NSLayoutConstraint.activate([
@@ -199,5 +228,21 @@ final class DetailViewController: UIViewController, DetailViewProtocol {
     @objc
     private func handleWatchlistTap() {
         presenter?.didTapWatchlistToggle()
+    }
+
+    @objc
+    private func handleBuy() {
+        presenter?.didTapBuy()
+    }
+
+    @objc
+    private func handleSell() {
+        presenter?.didTapSell()
+    }
+}
+
+extension DetailViewController: TradeSheetViewControllerDelegate {
+    func tradeSheetDidComplete(_ sheet: TradeSheetViewController) {
+        presenter?.didCompleteTrade()
     }
 }

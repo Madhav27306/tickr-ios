@@ -16,4 +16,8 @@
         <attribute name="symbol" optional="YES" attributeType="String"/>
         <attribute name="timestamp" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
     </entity>
+    <entity name="PaperAccount" representedClassName="PaperAccount" syncable="YES" codeGenerationType="class">
+        <attribute name="accountId" optional="YES" attributeType="String"/>
+        <attribute name="cashBalance" optional="YES" attributeType="Double" defaultValueString="100000" usesScalarValueType="YES"/>
+    </entity>
 </model>

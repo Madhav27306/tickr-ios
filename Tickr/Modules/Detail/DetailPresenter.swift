@@ -53,6 +53,18 @@ final class DetailPresenter: DetailPresenterProtocol, DetailInteractorOutputProt
         interactor?.toggleWatchlist()
     }
 
+    func didTapBuy() {
+        openTrade(side: .buy)
+    }
+
+    func didTapSell() {
+        openTrade(side: .sell)
+    }
+
+    func didCompleteTrade() {
+        // Portfolio tab refreshes on appear; Detail keeps streaming live price.
+    }
+
     func didLoad(
         symbol: DirectorySymbol,
         isWatched: Bool,
@@ -97,6 +109,26 @@ final class DetailPresenter: DetailPresenterProtocol, DetailInteractorOutputProt
         #if DEBUG
         print("DetailPresenter error: \(error)")
         #endif
+    }
+
+    private func openTrade(side: TradeSide) {
+        guard let symbol else { return }
+        guard let price = interactor?.currentPrice() ?? quote?.price else { return }
+
+        do {
+            let context = try interactor?.tradeContext() ?? (cash: 0, ownedShares: 0)
+            router?.openTradeSheet(
+                side: side,
+                symbol: symbol,
+                price: price,
+                cash: context.cash,
+                ownedShares: context.ownedShares,
+                from: view,
+                delegate: view as? TradeSheetViewControllerDelegate
+            )
+        } catch {
+            didFail(error)
+        }
     }
 
     private func publish() {

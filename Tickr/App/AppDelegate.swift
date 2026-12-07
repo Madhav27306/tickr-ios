@@ -8,6 +8,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
         _ = PersistenceController.shared
+        try? CoreDataPortfolioRepository().ensureAccount()
         return true
     }
 
