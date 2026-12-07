@@ -1,10 +1,12 @@
 import UIKit
 
 final class DetailRouter: DetailRouterProtocol {
-    static func createModule() -> UIViewController {
+    private weak var viewController: UIViewController?
+
+    static func createModule(symbol: DirectorySymbol) -> UIViewController {
         let view = DetailViewController()
         let presenter = DetailPresenter()
-        let interactor = DetailInteractor()
+        let interactor = DetailInteractor(symbol: symbol)
         let router = DetailRouter()
 
         view.presenter = presenter
@@ -12,6 +14,7 @@ final class DetailRouter: DetailRouterProtocol {
         presenter.interactor = interactor
         presenter.router = router
         interactor.presenter = presenter
+        router.viewController = view
 
         return view
     }

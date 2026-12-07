@@ -78,6 +78,11 @@ final class WatchlistViewController: UIViewController, WatchlistViewProtocol {
         presenter?.viewDidLoad()
     }
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        presenter?.viewWillAppear()
+    }
+
     func bind(rows: Driver<[WatchlistRowViewModel]>) {
         rows
             .drive(onNext: { [weak self] newRows in

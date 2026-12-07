@@ -10,7 +10,7 @@ final class WatchlistInteractor: WatchlistInteractorProtocol {
 
     init(
         repository: WatchlistRepository = CoreDataWatchlistRepository(),
-        marketDataService: MarketDataService = MockMarketDataService()
+        marketDataService: MarketDataService = MockMarketDataService.shared
     ) {
         self.repository = repository
         self.marketDataService = marketDataService

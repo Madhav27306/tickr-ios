@@ -51,6 +51,10 @@ final class WatchlistPresenter: WatchlistPresenterProtocol, WatchlistInteractorO
         interactor?.start()
     }
 
+    func viewWillAppear() {
+        interactor?.refresh()
+    }
+
     func didPullToRefresh() {
         interactor?.refresh()
         view?.endRefreshing()

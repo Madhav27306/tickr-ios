@@ -1,0 +1,507 @@
+[
+  {
+    "symbol": "AAPL",
+    "companyName": "Apple Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "MSFT",
+    "companyName": "Microsoft Corporation",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "NVDA",
+    "companyName": "NVIDIA Corporation",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "AMZN",
+    "companyName": "Amazon.com, Inc.",
+    "sector": "Consumer Discretionary"
+  },
+  {
+    "symbol": "META",
+    "companyName": "Meta Platforms, Inc.",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "GOOGL",
+    "companyName": "Alphabet Inc. Class A",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "GOOG",
+    "companyName": "Alphabet Inc. Class C",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "BRK.B",
+    "companyName": "Berkshire Hathaway Inc. Class B",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "LLY",
+    "companyName": "Eli Lilly and Company",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "AVGO",
+    "companyName": "Broadcom Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "JPM",
+    "companyName": "JPMorgan Chase & Co.",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "TSLA",
+    "companyName": "Tesla, Inc.",
+    "sector": "Consumer Discretionary"
+  },
+  {
+    "symbol": "UNH",
+    "companyName": "UnitedHealth Group Incorporated",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "XOM",
+    "companyName": "Exxon Mobil Corporation",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "V",
+    "companyName": "Visa Inc.",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "MA",
+    "companyName": "Mastercard Incorporated",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "PG",
+    "companyName": "Procter & Gamble Company",
+    "sector": "Consumer Staples"
+  },
+  {
+    "symbol": "JNJ",
+    "companyName": "Johnson & Johnson",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "HD",
+    "companyName": "Home Depot, Inc.",
+    "sector": "Consumer Discretionary"
+  },
+  {
+    "symbol": "COST",
+    "companyName": "Costco Wholesale Corporation",
+    "sector": "Consumer Staples"
+  },
+  {
+    "symbol": "ABBV",
+    "companyName": "AbbVie Inc.",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "MRK",
+    "companyName": "Merck & Co., Inc.",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "CVX",
+    "companyName": "Chevron Corporation",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "CRM",
+    "companyName": "Salesforce, Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "BAC",
+    "companyName": "Bank of America Corporation",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "WMT",
+    "companyName": "Walmart Inc.",
+    "sector": "Consumer Staples"
+  },
+  {
+    "symbol": "PEP",
+    "companyName": "PepsiCo, Inc.",
+    "sector": "Consumer Staples"
+  },
+  {
+    "symbol": "KO",
+    "companyName": "Coca-Cola Company",
+    "sector": "Consumer Staples"
+  },
+  {
+    "symbol": "TMO",
+    "companyName": "Thermo Fisher Scientific Inc.",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "CSCO",
+    "companyName": "Cisco Systems, Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "ACN",
+    "companyName": "Accenture plc",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "MCD",
+    "companyName": "McDonald's Corporation",
+    "sector": "Consumer Discretionary"
+  },
+  {
+    "symbol": "LIN",
+    "companyName": "Linde plc",
+    "sector": "Materials"
+  },
+  {
+    "symbol": "ABT",
+    "companyName": "Abbott Laboratories",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "DHR",
+    "companyName": "Danaher Corporation",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "AMD",
+    "companyName": "Advanced Micro Devices, Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "WFC",
+    "companyName": "Wells Fargo & Company",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "INTC",
+    "companyName": "Intel Corporation",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "TXN",
+    "companyName": "Texas Instruments Incorporated",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "PM",
+    "companyName": "Philip Morris International Inc.",
+    "sector": "Consumer Staples"
+  },
+  {
+    "symbol": "CAT",
+    "companyName": "Caterpillar Inc.",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "IBM",
+    "companyName": "International Business Machines",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "INTU",
+    "companyName": "Intuit Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "QCOM",
+    "companyName": "QUALCOMM Incorporated",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "AMAT",
+    "companyName": "Applied Materials, Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "GE",
+    "companyName": "General Electric Company",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "VZ",
+    "companyName": "Verizon Communications Inc.",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "CMCSA",
+    "companyName": "Comcast Corporation",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "DIS",
+    "companyName": "The Walt Disney Company",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "NEE",
+    "companyName": "NextEra Energy, Inc.",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "PFE",
+    "companyName": "Pfizer Inc.",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "SPGI",
+    "companyName": "S&P Global Inc.",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "BX",
+    "companyName": "Blackstone Inc.",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "BA",
+    "companyName": "Boeing Company",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "LOW",
+    "companyName": "Lowe's Companies, Inc.",
+    "sector": "Consumer Discretionary"
+  },
+  {
+    "symbol": "UNP",
+    "companyName": "Union Pacific Corporation",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "TJX",
+    "companyName": "TJX Companies, Inc.",
+    "sector": "Consumer Discretionary"
+  },
+  {
+    "symbol": "HON",
+    "companyName": "Honeywell International Inc.",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "BKNG",
+    "companyName": "Booking Holdings Inc.",
+    "sector": "Consumer Discretionary"
+  },
+  {
+    "symbol": "RTX",
+    "companyName": "RTX Corporation",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "AMGN",
+    "companyName": "Amgen Inc.",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "SBUX",
+    "companyName": "Starbucks Corporation",
+    "sector": "Consumer Discretionary"
+  },
+  {
+    "symbol": "GS",
+    "companyName": "Goldman Sachs Group, Inc.",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "AXP",
+    "companyName": "American Express Company",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "BLK",
+    "companyName": "BlackRock, Inc.",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "SYK",
+    "companyName": "Stryker Corporation",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "NKE",
+    "companyName": "NIKE, Inc.",
+    "sector": "Consumer Discretionary"
+  },
+  {
+    "symbol": "MDT",
+    "companyName": "Medtronic plc",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "PLD",
+    "companyName": "Prologis, Inc.",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "ADP",
+    "companyName": "Automatic Data Processing, Inc.",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "GILD",
+    "companyName": "Gilead Sciences, Inc.",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "ISRG",
+    "companyName": "Intuitive Surgical, Inc.",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "VRTX",
+    "companyName": "Vertex Pharmaceuticals Incorporated",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "ADI",
+    "companyName": "Analog Devices, Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "MMC",
+    "companyName": "Marsh & McLennan Companies, Inc.",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "LMT",
+    "companyName": "Lockheed Martin Corporation",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CVS",
+    "companyName": "CVS Health Corporation",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "C",
+    "companyName": "Citigroup Inc.",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "SCHW",
+    "companyName": "Charles Schwab Corporation",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "CB",
+    "companyName": "Chubb Limited",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "REGN",
+    "companyName": "Regeneron Pharmaceuticals, Inc.",
+    "sector": "Health Care"
+  },
+  {
+    "symbol": "ETN",
+    "companyName": "Eaton Corporation plc",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "PANW",
+    "companyName": "Palo Alto Networks, Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "MU",
+    "companyName": "Micron Technology, Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "TMUS",
+    "companyName": "T-Mobile US, Inc.",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "EQIX",
+    "companyName": "Equinix, Inc.",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "SNPS",
+    "companyName": "Synopsys, Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "CDNS",
+    "companyName": "Cadence Design Systems, Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "PYPL",
+    "companyName": "PayPal Holdings, Inc.",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "ORCL",
+    "companyName": "Oracle Corporation",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "NOW",
+    "companyName": "ServiceNow, Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "UBER",
+    "companyName": "Uber Technologies, Inc.",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "SHOP",
+    "companyName": "Shopify Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "ABNB",
+    "companyName": "Airbnb, Inc.",
+    "sector": "Consumer Discretionary"
+  },
+  {
+    "symbol": "CRWD",
+    "companyName": "CrowdStrike Holdings, Inc.",
+    "sector": "Information Technology"
+  },
+  {
+    "symbol": "SQ",
+    "companyName": "Block, Inc.",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "COIN",
+    "companyName": "Coinbase Global, Inc.",
+    "sector": "Financials"
+  },
+  {
+    "symbol": "SPOT",
+    "companyName": "Spotify Technology S.A.",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "NFLX",
+    "companyName": "Netflix, Inc.",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "BTC",
+    "companyName": "Bitcoin",
+    "sector": "Crypto"
+  },
+  {
+    "symbol": "ETH",
+    "companyName": "Ethereum",
+    "sector": "Crypto"
+  }
+]
