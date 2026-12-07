@@ -8,19 +8,22 @@ final class DetailInteractor: DetailInteractorProtocol {
     private let marketDataService: MarketDataService
     private let watchlistRepository: WatchlistRepository
     private let portfolioRepository: PortfolioRepository
+    private let observeScheduler: SchedulerType
     private var quoteDisposeBag = DisposeBag()
     private var latestPrice: Double?
 
     init(
         symbol: DirectorySymbol,
-        marketDataService: MarketDataService = MockMarketDataService.shared,
+        marketDataService: MarketDataService = MarketDataSettings.shared.makeService(),
         watchlistRepository: WatchlistRepository = CoreDataWatchlistRepository(),
-        portfolioRepository: PortfolioRepository = CoreDataPortfolioRepository()
+        portfolioRepository: PortfolioRepository = CoreDataPortfolioRepository(),
+        observeScheduler: SchedulerType = MainScheduler.instance
     ) {
         self.symbol = symbol
         self.marketDataService = marketDataService
         self.watchlistRepository = watchlistRepository
         self.portfolioRepository = portfolioRepository
+        self.observeScheduler = observeScheduler
     }
 
     func start() {
@@ -73,7 +76,7 @@ final class DetailInteractor: DetailInteractorProtocol {
     private func subscribeToQuotes() {
         quoteDisposeBag = DisposeBag()
         marketDataService.quoteStream(for: [symbol.symbol])
-            .observe(on: MainScheduler.instance)
+            .observe(on: observeScheduler)
             .subscribe(
                 onNext: { [weak self] quote in
                     self?.latestPrice = quote.price

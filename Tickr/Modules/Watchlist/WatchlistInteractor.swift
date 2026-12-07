@@ -5,15 +5,31 @@ final class WatchlistInteractor: WatchlistInteractorProtocol {
     weak var presenter: WatchlistInteractorOutputProtocol?
 
     private let repository: WatchlistRepository
-    private let marketDataService: MarketDataService
+    private let marketDataProvider: () -> MarketDataService
+    private let observeScheduler: SchedulerType
     private var quoteDisposeBag = DisposeBag()
 
     init(
         repository: WatchlistRepository = CoreDataWatchlistRepository(),
-        marketDataService: MarketDataService = MockMarketDataService.shared
+        marketDataProvider: @escaping () -> MarketDataService = { MarketDataSettings.shared.makeService() },
+        observeScheduler: SchedulerType = MainScheduler.instance
     ) {
         self.repository = repository
-        self.marketDataService = marketDataService
+        self.marketDataProvider = marketDataProvider
+        self.observeScheduler = observeScheduler
+    }
+
+    /// Test-friendly convenience keeping an explicit service instance.
+    convenience init(
+        repository: WatchlistRepository,
+        marketDataService: MarketDataService,
+        observeScheduler: SchedulerType = MainScheduler.instance
+    ) {
+        self.init(
+            repository: repository,
+            marketDataProvider: { marketDataService },
+            observeScheduler: observeScheduler
+        )
     }
 
     func start() {
@@ -58,8 +74,8 @@ final class WatchlistInteractor: WatchlistInteractorProtocol {
         let tickers = symbols.map(\.symbol)
         guard !tickers.isEmpty else { return }
 
-        marketDataService.quoteStream(for: tickers)
-            .observe(on: MainScheduler.instance)
+        marketDataProvider().quoteStream(for: tickers)
+            .observe(on: observeScheduler)
             .subscribe(
                 onNext: { [weak self] quote in
                     self?.presenter?.didReceiveQuote(quote)

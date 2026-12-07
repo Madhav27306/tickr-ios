@@ -20,6 +20,14 @@ final class MainTabBarController: UITabBarController {
             selectedImage: UIImage(systemName: "chart.pie.fill")
         )
 
-        viewControllers = [watchlistNav, portfolioNav]
+        let settings = SettingsRouter.createModule()
+        let settingsNav = UINavigationController(rootViewController: settings)
+        settingsNav.tabBarItem = UITabBarItem(
+            title: "Settings",
+            image: UIImage(systemName: "gearshape"),
+            selectedImage: UIImage(systemName: "gearshape.fill")
+        )
+
+        viewControllers = [watchlistNav, portfolioNav, settingsNav]
     }
 }

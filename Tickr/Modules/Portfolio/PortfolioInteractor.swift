@@ -5,15 +5,30 @@ final class PortfolioInteractor: PortfolioInteractorProtocol {
     weak var presenter: PortfolioInteractorOutputProtocol?
 
     private let repository: PortfolioRepository
-    private let marketDataService: MarketDataService
+    private let marketDataProvider: () -> MarketDataService
+    private let observeScheduler: SchedulerType
     private var quoteDisposeBag = DisposeBag()
 
     init(
         repository: PortfolioRepository = CoreDataPortfolioRepository(),
-        marketDataService: MarketDataService = MockMarketDataService.shared
+        marketDataProvider: @escaping () -> MarketDataService = { MarketDataSettings.shared.makeService() },
+        observeScheduler: SchedulerType = MainScheduler.instance
     ) {
         self.repository = repository
-        self.marketDataService = marketDataService
+        self.marketDataProvider = marketDataProvider
+        self.observeScheduler = observeScheduler
+    }
+
+    convenience init(
+        repository: PortfolioRepository,
+        marketDataService: MarketDataService,
+        observeScheduler: SchedulerType = MainScheduler.instance
+    ) {
+        self.init(
+            repository: repository,
+            marketDataProvider: { marketDataService },
+            observeScheduler: observeScheduler
+        )
     }
 
     func start() {
@@ -41,8 +56,8 @@ final class PortfolioInteractor: PortfolioInteractorProtocol {
         let symbols = positions.map(\.symbol)
         guard !symbols.isEmpty else { return }
 
-        marketDataService.quoteStream(for: symbols)
-            .observe(on: MainScheduler.instance)
+        marketDataProvider().quoteStream(for: symbols)
+            .observe(on: observeScheduler)
             .subscribe(
                 onNext: { [weak self] quote in
                     self?.presenter?.didReceiveQuote(quote)

@@ -37,6 +37,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: ""
         SWIFT_EMIT_LOC_STRINGS: YES
+        ENABLE_TESTABILITY: YES
         LD_RUNPATH_SEARCH_PATHS:
           - "$(inherited)"
           - "@executable_path/Frameworks"
@@ -48,5 +49,33 @@ targets:
       - package: RxSwift
         product: RxRelay
     scheme:
-      testTargets: []
+      testTargets:
+        - TickrTests
+      gatherCoverageData: false
+  TickrTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: TickrTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.madhav.tickr.tests
+        GENERATE_INFOPLIST_FILE: true
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+    dependencies:
+      - target: Tickr
+      - package: RxSwift
+        product: RxTest
+      - package: RxSwift
+        product: RxBlocking
+schemes:
+  Tickr:
+    build:
+      targets:
+        Tickr: all
+        TickrTests: [test]
+    test:
+      targets:
+        - TickrTests
       gatherCoverageData: false
