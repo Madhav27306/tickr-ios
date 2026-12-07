@@ -1,7 +1,4 @@
 import XCTest
-import RxSwift
-import RxTest
-import RxBlocking
 @testable import Tickr
 
 final class WatchlistInteractorTests: XCTestCase {
@@ -9,7 +6,6 @@ final class WatchlistInteractorTests: XCTestCase {
     private var market: ControllableMarketDataService!
     private var spy: WatchlistPresenterSpy!
     private var sut: WatchlistInteractor!
-    private let scheduler = SerialDispatchQueueScheduler(qos: .userInitiated)
 
     override func setUp() {
         super.setUp()
@@ -18,8 +14,7 @@ final class WatchlistInteractorTests: XCTestCase {
         spy = WatchlistPresenterSpy()
         sut = WatchlistInteractor(
             repository: repository,
-            marketDataService: market,
-            observeScheduler: scheduler
+            marketDataService: market
         )
         sut.presenter = spy
     }
@@ -59,10 +54,10 @@ final class WatchlistInteractorTests: XCTestCase {
         repository.symbols = [StockSymbol(symbol: "AAPL", companyName: "Apple Inc.")]
         sut.refresh()
 
-        market.subject.onNext(Quote(symbol: "AAPL", price: 190, previousClose: 188, timestamp: Date()))
-        market.subject.onNext(Quote(symbol: "MSFT", price: 1, previousClose: 1, timestamp: Date()))
+        market.emit(Quote(symbol: "AAPL", price: 190, previousClose: 188, timestamp: Date()))
+        market.emit(Quote(symbol: "MSFT", price: 1, previousClose: 1, timestamp: Date()))
 
-        waitUntil(timeout: 2) { self.spy.quotes.count >= 1 }
+        TestWait.until(timeout: 2) { self.spy.quotes.count >= 1 }
         XCTAssertEqual(spy.quotes.count, 1)
         XCTAssertEqual(spy.quotes.first?.symbol, "AAPL")
         XCTAssertEqual(spy.quotes.first?.price, 190)
@@ -74,23 +69,10 @@ final class WatchlistInteractorTests: XCTestCase {
         XCTAssertEqual(spy.errors.count, 1)
     }
 
-    func testMockQuoteStreamEmitsWithRxBlocking() throws {
+    func testMockQuoteStreamEmitsFirstQuote() throws {
         let service = MockMarketDataService()
-        let quotes = try service.quoteStream(for: ["AAPL"])
-            .take(1)
-            .toBlocking(timeout: 2)
-            .toArray()
-
-        XCTAssertEqual(quotes.count, 1)
-        XCTAssertEqual(quotes[0].symbol, "AAPL")
-        XCTAssertGreaterThan(quotes[0].price, 0)
-    }
-
-    private func waitUntil(timeout: TimeInterval, predicate: @escaping () -> Bool) {
-        let deadline = Date().addingTimeInterval(timeout)
-        while Date() < deadline {
-            if predicate() { return }
-            RunLoop.current.run(until: Date().addingTimeInterval(0.01))
-        }
+        let quote = try QuoteCollector.firstQuote(from: service, symbols: ["AAPL"])
+        XCTAssertEqual(quote.symbol, "AAPL")
+        XCTAssertGreaterThan(quote.price, 0)
     }
 }

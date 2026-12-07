@@ -17,7 +17,7 @@ Tickr is an iOS **stock watchlist** and **paper-portfolio** tracker. Follow symb
 - **RxSwift / RxCocoa / RxRelay** (Swift Package Manager)
 - **Core Data** (`WatchedSymbol`, `Position`, `PriceSnapshot`, `PaperAccount`)
 - **XcodeGen** (`project.yml`) for the `.xcodeproj`
-- **XCTest** + **RxTest / RxBlocking** for interactor unit tests
+- **XCTest** interactor unit tests (RxSwift linked only into the app target)
 
 ## Architecture (VIPER)
 
@@ -64,7 +64,7 @@ Tickr/
     Settings/
   Models/
   Resources/           # Assets + SymbolDirectory.json
-TickrTests/            # Interactor unit tests (RxTest / RxBlocking)
+TickrTests/            # Interactor unit tests (host app supplies RxSwift)
 ```
 
 ## Setup

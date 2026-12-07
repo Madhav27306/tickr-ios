@@ -1,7 +1,4 @@
 import XCTest
-import RxSwift
-import RxTest
-import RxBlocking
 @testable import Tickr
 
 final class PortfolioInteractorTests: XCTestCase {
@@ -9,7 +6,6 @@ final class PortfolioInteractorTests: XCTestCase {
     private var market: ControllableMarketDataService!
     private var spy: PortfolioPresenterSpy!
     private var sut: PortfolioInteractor!
-    private let scheduler = SerialDispatchQueueScheduler(qos: .userInitiated)
 
     override func setUp() {
         super.setUp()
@@ -18,8 +14,7 @@ final class PortfolioInteractorTests: XCTestCase {
         spy = PortfolioPresenterSpy()
         sut = PortfolioInteractor(
             repository: repository,
-            marketDataService: market,
-            observeScheduler: scheduler
+            marketDataService: market
         )
         sut.presenter = spy
     }
@@ -62,11 +57,9 @@ final class PortfolioInteractorTests: XCTestCase {
         ]
         sut.refresh()
 
-        market.subject.onNext(
-            Quote(symbol: "AAPL", price: 205.5, previousClose: 200, timestamp: Date())
-        )
+        market.emit(Quote(symbol: "AAPL", price: 205.5, previousClose: 200, timestamp: Date()))
 
-        waitUntil(timeout: 2) { self.spy.quotes.count >= 1 }
+        TestWait.until(timeout: 2) { self.spy.quotes.count >= 1 }
         XCTAssertEqual(spy.quotes.count, 1)
         XCTAssertEqual(spy.quotes.first?.price, 205.5)
     }
@@ -77,31 +70,17 @@ final class PortfolioInteractorTests: XCTestCase {
         XCTAssertEqual(spy.errors.count, 1)
     }
 
-    func testQuoteStreamFilteringWithRxTestScheduler() {
-        let scheduler = TestScheduler(initialClock: 0)
-        let observer = scheduler.createObserver(Quote.self)
+    func testQuoteStreamFiltersToSubscribedSymbolsOnly() {
+        repository.positions = [
+            PaperPosition(symbol: "AAPL", shares: 1, avgCost: 100, openedAt: Date())
+        ]
+        sut.refresh()
 
-        let xs = scheduler.createHotObservable([
-            .next(10, Quote(symbol: "AAPL", price: 1, previousClose: 1, timestamp: Date())),
-            .next(20, Quote(symbol: "MSFT", price: 2, previousClose: 2, timestamp: Date())),
-            .next(30, Quote(symbol: "AAPL", price: 3, previousClose: 1, timestamp: Date()))
-        ])
+        market.emit(Quote(symbol: "MSFT", price: 2, previousClose: 2, timestamp: Date()))
+        market.emit(Quote(symbol: "AAPL", price: 3, previousClose: 1, timestamp: Date()))
 
-        _ = xs
-            .filter { $0.symbol == "AAPL" }
-            .subscribe(observer)
-
-        scheduler.start()
-
-        let prices = observer.events.compactMap(\.value.element).map(\.price)
-        XCTAssertEqual(prices, [1, 3])
-    }
-
-    private func waitUntil(timeout: TimeInterval, predicate: @escaping () -> Bool) {
-        let deadline = Date().addingTimeInterval(timeout)
-        while Date() < deadline {
-            if predicate() { return }
-            RunLoop.current.run(until: Date().addingTimeInterval(0.01))
-        }
+        TestWait.until(timeout: 2) { self.spy.quotes.count >= 1 }
+        XCTAssertEqual(spy.quotes.map(\.symbol), ["AAPL"])
+        XCTAssertEqual(spy.quotes.map(\.price), [3])
     }
 }

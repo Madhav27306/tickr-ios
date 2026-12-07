@@ -63,12 +63,10 @@ targets:
         GENERATE_INFOPLIST_FILE: true
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: ""
+    # Only depend on the app — RxSwift/RxCocoa live solely in Tickr so the test
+    # host process loads a single RxSwift image (avoids FilterSink metadata crashes).
     dependencies:
       - target: Tickr
-      - package: RxSwift
-        product: RxTest
-      - package: RxSwift
-        product: RxBlocking
 schemes:
   Tickr:
     build:

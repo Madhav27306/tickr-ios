@@ -1,5 +1,4 @@
 import Foundation
-import RxSwift
 @testable import Tickr
 
 final class FakeWatchlistRepository: WatchlistRepository {
@@ -70,40 +69,6 @@ final class FakePortfolioRepository: PortfolioRepository {
     }
 }
 
-final class ControllableMarketDataService: MarketDataService {
-    let subject = PublishSubject<Quote>()
-    var subscribedSymbols: [[String]] = []
-    var history: [String: [PricePoint]] = [:]
-    var statsMap: [String: SymbolStats] = [:]
-
-    func quoteStream(for symbols: [String]) -> Observable<Quote> {
-        subscribedSymbols.append(symbols)
-        let allowed = Set(symbols.map { $0.uppercased() })
-        return Observable.create { [subject] observer in
-            subject.subscribe { event in
-                switch event {
-                case .next(let quote):
-                    if allowed.contains(quote.symbol.uppercased()) {
-                        observer.onNext(quote)
-                    }
-                case .error(let error):
-                    observer.onError(error)
-                case .completed:
-                    observer.onCompleted()
-                }
-            }
-        }
-    }
-
-    func priceHistory(for symbol: String) -> [PricePoint] {
-        history[symbol.uppercased()] ?? []
-    }
-
-    func stats(for symbol: String) -> SymbolStats {
-        statsMap[symbol.uppercased()] ?? SymbolStats(open: 0, high: 0, low: 0, previousClose: 0, volume: 0)
-    }
-}
-
 final class WatchlistPresenterSpy: WatchlistInteractorOutputProtocol {
     var symbolsUpdates: [[StockSymbol]] = []
     var quotes: [Quote] = []
@@ -144,4 +109,14 @@ final class PortfolioPresenterSpy: PortfolioInteractorOutputProtocol {
 
 enum TestError: Error {
     case repository
+}
+
+enum TestWait {
+    static func until(timeout: TimeInterval, predicate: @escaping () -> Bool) {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if predicate() { return }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.01))
+        }
+    }
 }
