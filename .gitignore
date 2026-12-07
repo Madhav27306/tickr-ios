@@ -98,3 +98,6 @@ DerivedData/
 .idea/
 *.swp
 *~
+
+# Local xcodebuild derived data
+.derivedData/
