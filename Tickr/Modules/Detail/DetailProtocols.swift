@@ -16,6 +16,9 @@ protocol DetailPresenterProtocol: AnyObject {
 
     func viewDidLoad()
     func didTapWatchlistToggle()
+    func didTapBuy()
+    func didTapSell()
+    func didCompleteTrade()
 }
 
 protocol DetailInteractorProtocol: AnyObject {
@@ -23,6 +26,8 @@ protocol DetailInteractorProtocol: AnyObject {
 
     func start()
     func toggleWatchlist()
+    func currentPrice() -> Double?
+    func tradeContext() throws -> (cash: Double, ownedShares: Double)
     func stop()
 }
 
@@ -35,4 +40,13 @@ protocol DetailInteractorOutputProtocol: AnyObject {
 
 protocol DetailRouterProtocol: AnyObject {
     static func createModule(symbol: DirectorySymbol) -> UIViewController
+    func openTradeSheet(
+        side: TradeSide,
+        symbol: DirectorySymbol,
+        price: Double,
+        cash: Double,
+        ownedShares: Double,
+        from view: DetailViewProtocol?,
+        delegate: TradeSheetViewControllerDelegate?
+    )
 }
