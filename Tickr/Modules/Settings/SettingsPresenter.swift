@@ -5,5 +5,16 @@ final class SettingsPresenter: SettingsPresenterProtocol, SettingsInteractorOutp
     var interactor: SettingsInteractorProtocol?
     var router: SettingsRouterProtocol?
 
-    func viewDidLoad() {}
+    func viewDidLoad() {
+        let mode = interactor?.currentMode() ?? .mock
+        view?.render(mode: mode)
+    }
+
+    func didSelectMode(_ mode: MarketDataMode) {
+        interactor?.setMode(mode)
+    }
+
+    func didUpdateMode(_ mode: MarketDataMode) {
+        view?.render(mode: mode)
+    }
 }
