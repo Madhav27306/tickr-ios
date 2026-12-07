@@ -45,6 +45,8 @@ targets:
         product: RxSwift
       - package: RxSwift
         product: RxCocoa
+      - package: RxSwift
+        product: RxRelay
     scheme:
       testTargets: []
       gatherCoverageData: false

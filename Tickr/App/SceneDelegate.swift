@@ -11,8 +11,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         let window = UIWindow(windowScene: windowScene)
-        let rootViewController = WatchlistRouter.createModule()
-        window.rootViewController = UINavigationController(rootViewController: rootViewController)
+        let watchlist = WatchlistRouter.createModule()
+        window.rootViewController = UINavigationController(rootViewController: watchlist)
         window.makeKeyAndVisible()
         self.window = window
     }
